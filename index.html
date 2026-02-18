@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Planner - Jalur Langit Menuju Psikologi UGM</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🌙 Jalur Langit Menuju Psikologi UGM</h1>
+            <p class="subtitle">Satu langkah setiap hari mendekatkanmu pada mimpi</p>
+        </header>
+
+        <!-- Quote Motivasi -->
+        <div class="quote-section">
+            <p id="motivationalQuote" class="quote"></p>
+        </div>
+
+        <!-- Dashboard -->
+        <section class="dashboard">
+            <div class="dashboard-card">
+                <div class="card-icon">📅</div>
+                <div class="card-content">
+                    <p class="card-label">Tanggal</p>
+                    <p id="currentDate" class="card-value"></p>
+                </div>
+            </div>
+            
+            <div class="dashboard-card">
+                <div class="card-icon">🔥</div>
+                <div class="card-content">
+                    <p class="card-label">Current Streak</p>
+                    <p id="currentStreak" class="card-value">0 Hari</p>
+                </div>
+            </div>
+            
+            <div class="dashboard-card full-width">
+                <div class="card-content">
+                    <p class="card-label">Progress Hari Ini</p>
+                    <div class="progress-bar-container">
+                        <div id="dailyProgress" class="progress-bar"></div>
+                    </div>
+                    <p id="progressPercent" class="progress-text">0%</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mode Haid Toggle -->
+        <div class="haid-mode">
+            <label class="toggle-container">
+                <input type="checkbox" id="haidToggle">
+                <span class="toggle-slider"></span>
+                <span class="toggle-label">Sedang Haid</span>
+            </label>
+        </div>
+
+        <!-- Task Categories -->
+        <section class="tasks-section">
+            <div class="section-header">
+                <h2>Target Harian</h2>
+                <button id="addCategoryBtn" class="btn-primary">+ Tambah Kategori</button>
+            </div>
+            
+            <div id="categoriesContainer"></div>
+        </section>
+
+        <!-- Progress Chart -->
+        <section class="chart-section">
+            <h2>Progress Mingguan</h2>
+            <div class="chart-container">
+                <canvas id="progressChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Reset Day Button -->
+        <div class="actions">
+            <button id="resetDayBtn" class="btn-secondary">Reset Hari Ini</button>
+        </div>
+    </div>
+
+    <!-- Modal Add Category -->
+    <div id="categoryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Tambah Kategori Baru</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="categoryNameInput" placeholder="Nama Kategori (e.g., Sholat)" class="input-field">
+                <input type="text" id="categoryIconInput" placeholder="Emoji/Icon (e.g., 🕌)" class="input-field">
+            </div>
+            <div class="modal-footer">
+                <button id="saveCategoryBtn" class="btn-primary">Simpan</button>
+                <button class="btn-secondary close">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Add Task -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="taskModalTitle">Tambah Task Baru</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="taskCategoryId">
+                <input type="text" id="taskNameInput" placeholder="Nama Task" class="input-field">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="taskDailyTarget">
+                    <span>Target Harian (dihitung dalam progress)</span>
+                </label>
+            </div>
+            <div class="modal-footer">
+                <button id="saveTaskBtn" class="btn-primary">Simpan</button>
+                <button class="btn-secondary close">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
